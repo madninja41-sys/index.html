@@ -459,4 +459,12 @@ document.getElementById('installBtn').addEventListener('click',onInstall);
 document.getElementById('fullscreenBtn').addEventListener('click',toggleFullscreen);
 syncInstallUI(); showBackupNote();
 </script>
-</body></html>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./service-worker.js')
+      .then(() => console.log('Приложение готово'))
+      .catch(error => console.error('Ошибка:', error));
+  });
+}
+</script></body></html>
